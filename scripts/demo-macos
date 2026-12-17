@@ -1,0 +1,53 @@
+#!/bin/bash
+# Isolated local demo. Does not start or change the system MariaDB service.
+set -euo pipefail
+cd "$(dirname "$0")/.."
+for php_bin in /Applications/MAMP/bin/php/php8.5.*/bin; do
+    if [[ -x "$php_bin/php" ]]; then export PATH="$php_bin:$PATH"; fi
+done
+
+if [[ ! -f .env || ! -f vendor/autoload.php || ! -f public/build/manifest.json ]]; then
+    echo "Siapkan .env, dependency Composer dan aset Vite sesuai README." >&2
+    exit 1
+fi
+if [[ -f bootstrap/cache/config.php ]]; then
+    echo "Jalankan php artisan config:clear sebelum menjalankan demo." >&2
+    exit 1
+fi
+
+export APP_ENV=local APP_URL=http://127.0.0.1:8000
+export DB_CONNECTION=mariadb DB_DATABASE=jugijakgijuk DB_USERNAME="$(id -un)" DB_PASSWORD='' DB_URL=''
+data="$PWD/storage/demo"
+export DB_SOCKET="$data/mariadb.sock"
+mkdir -p "$data"
+chmod 700 "$data"
+if [[ ! -d "$data/mysql" ]]; then
+    mariadb-install-db --no-defaults --datadir="$data" --skip-test-db --auth-root-authentication-method=socket >/dev/null
+fi
+if mariadb-admin --no-defaults --socket="$DB_SOCKET" ping >/dev/null 2>&1; then
+    echo "MariaDB demo sudah berjalan." >&2
+    exit 1
+fi
+
+mariadbd --no-defaults --datadir="$data" --skip-networking --socket="$DB_SOCKET" --pid-file="$data/db.pid" --log-error="$data/db.log" &
+database=$!
+cleanup() {
+    if [[ -n "$scheduler" ]]; then kill "$scheduler" 2>/dev/null || true; fi
+    kill "$database" 2>/dev/null || true
+    wait "$database" 2>/dev/null || true
+}
+scheduler=""
+trap cleanup EXIT
+for i in {1..60}; do
+    if mariadb-admin --no-defaults --socket="$DB_SOCKET" ping >/dev/null 2>&1; then break; fi
+    sleep 0.25
+done
+mariadb --no-defaults --socket="$DB_SOCKET" -e "CREATE DATABASE IF NOT EXISTS jugijakgijuk CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci"
+php artisan migrate --no-interaction
+if [[ ! -f "$data/.seeded" ]]; then
+    php artisan db:seed --no-interaction
+    touch "$data/.seeded"
+fi
+php artisan schedule:work &
+scheduler=$!
+php artisan serve --host=127.0.0.1 --port=8000 --no-reload

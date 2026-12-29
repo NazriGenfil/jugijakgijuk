@@ -1,5 +1,8 @@
 @extends('layouts.staff')
 @section('title','Layani Transaksi')
+@section('banner')
+<x-carousel/>
+@endsection
 @section('content')
 <x-page-header eyebrow="Layanan petugas" title="Layani Transaksi" text="Verifikasi pembayaran dan terbitkan tiket penumpang.">
     <div class="date-chip"><x-icon name="calendar" size="17"/>{{ now()->translatedFormat('j F Y') }}</div>
@@ -9,7 +12,7 @@
         <div><span class="stat-icon {{ $color }}"><x-icon :name="$icon"/></span><p><small>{{ $label }}</small><strong>{{ $value }}</strong></p></div>
     @endforeach
 </div>
-<div class="data-panel">
+<div class="data-panel" id="daftar-transaksi">
     <div class="table-toolbar">
         <div><h2>Daftar transaksi</h2><p>Transaksi terbaru dari seluruh pemesan</p></div>
         <x-table-search placeholder="Cari ID atau nama..."/>

@@ -39,6 +39,24 @@ class AuthTest extends RailwayTestCase
         $this->get('/petugas/validasi')->assertOk();
     }
 
+    public function test_home_carousel_and_navigation_match_the_visitors_role(): void
+    {
+        $this->get('/jadwal')->assertOk()
+            ->assertSee('Pengunjung')->assertSee('promo-carousel')
+            ->assertSee('href="#journey-search"', false)->assertDontSee(route('tickets.index'));
+
+        $this->actingAs($this->customer)->get('/jadwal')->assertOk()
+            ->assertSee($this->customer->name)->assertSee(route('tickets.index'))
+            ->assertSee('promo-carousel')->assertSee('href="#journey-search"', false)
+            ->assertDontSee(route('staff.validate'));
+
+        $this->actingAs($this->staff)->get('/petugas/transaksi')->assertOk()
+            ->assertSee($this->staff->name)->assertSee('promo-carousel')
+            ->assertSee('href="#daftar-transaksi"', false)
+            ->assertSee(route('staff.validate'))->assertSee(route('staff.jadwal.index'))
+            ->assertDontSee('#journey-search');
+    }
+
     public function test_reset_link_can_change_password_only_once(): void
     {
         Notification::fake();

@@ -1,5 +1,24 @@
+const menuButton = document.querySelector('[data-menu]')
+if (menuButton) {
+    const menu = document.getElementById(menuButton.dataset.menu)
+    const setOpen = (open) => {
+        menu.classList.toggle('open', open)
+        menuButton.setAttribute('aria-expanded', open)
+    }
+    document.addEventListener('click', (event) => {
+        if (menuButton.contains(event.target)) setOpen(!menu.classList.contains('open'))
+        else if (!menu.contains(event.target)) setOpen(false)
+    })
+    document.addEventListener('keydown', (event) => {
+        if (event.key === 'Escape' && menu.classList.contains('open')) {
+            setOpen(false)
+            menuButton.focus()
+        }
+    })
+}
+
 document.addEventListener('click', (event) => {
-    const target = event.target.closest('[data-open], [data-close], [data-menu], [data-password]')
+    const target = event.target.closest('[data-open], [data-close], [data-password]')
     if (target?.dataset.open) document.getElementById(target.dataset.open).showModal()
     if (target?.hasAttribute('data-close')) target.closest('dialog').close()
     if (target?.hasAttribute('data-password')) {
@@ -7,11 +26,6 @@ document.addEventListener('click', (event) => {
         input.type = input.type === 'password' ? 'text' : 'password'
         target.textContent = input.type === 'password' ? 'Lihat' : 'Sembunyikan'
     }
-    if (target?.dataset.menu) document.getElementById(target.dataset.menu).classList.toggle('open')
-    else if (!event.target.closest('nav, .sidebar'))
-        document
-            .querySelectorAll('nav.open, .sidebar.open')
-            .forEach((nav) => nav.classList.remove('open'))
     if (event.target instanceof HTMLDialogElement) {
         const box = event.target.getBoundingClientRect()
         if (
@@ -41,6 +55,19 @@ const toast = document.querySelector('.toast')
 if (toast) {
     toast.addEventListener('click', () => toast.remove())
     setTimeout(() => toast.remove(), toast.classList.contains('error') ? 6500 : 2800)
+}
+const search = document.getElementById('journey-search')
+if (search) {
+    search.querySelector('.swap').onclick = () => {
+        const { asal, tujuan } = search.elements
+        const old = asal.value
+        asal.value = tujuan.value
+        tujuan.value = old
+        search.requestSubmit()
+    }
+    search.addEventListener('change', (event) => {
+        if (event.target.tagName === 'SELECT') search.requestSubmit()
+    })
 }
 if (document.querySelector('.promo-carousel')) import('./carousel')
 if (document.querySelector('#booking-form')) import('./booking')

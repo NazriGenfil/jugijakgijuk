@@ -1,5 +1,4 @@
 @php
-    $user = auth()->user();
     $groups = [
         'LAYANAN' => [
             ['transactions','receipt','Layani Transaksi'],
@@ -14,7 +13,6 @@
     ];
 @endphp
 <aside class="sidebar" id="staff-nav">
-    <x-brand class="brand-light"/>
     <div class="staff-label">Panel Petugas</div>
     <nav>
         @foreach ($groups as $title => $items)
@@ -26,9 +24,4 @@
             @endforeach
         @endforeach
     </nav>
-    <div class="sidebar-profile">
-        <span class="avatar">{{ $user->initials() }}</span>
-        <div><strong>{{ $user->name }}</strong><small>{{ sprintf('PTG%03d', $user->id) }} · Petugas</small></div>
-        <form action="{{ route('logout') }}" method="post">@csrf<button title="Keluar"><x-icon name="logout" size="18"/></button></form>
-    </div>
 </aside>

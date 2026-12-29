@@ -1,15 +1,10 @@
 @extends('layouts.customer')
 @section('title','Jadwal')
 @section('content')
-<div class="page-container">
-    @include('schedules.carousel')
-    <section class="welcome">
-        <div><p class="eyebrow">Halo, {{ Str::before(auth()->user()?->name ?? 'Guest',' ') }}</p>
-            <h1>Mau pergi ke mana?</h1><p>Temukan jadwal terbaik untuk perjalanan berikutnya.</p>
-        </div>
-        <div class="welcome-train"><x-icon name="train" size="74"/></div>
-    </section>
+<x-carousel/>
+<div class="page-container schedule-page">
     <form class="search-card" id="journey-search" method="get" action="{{ route('schedules.index') }}#journey-search">
+        <h1><span>Halo, {{ Str::before(auth()->user()?->name ?? 'Guest',' ') }}.</span> Mau pergi ke mana?</h1>
         @foreach (['asal'=>'building','tujuan'=>'map'] as $field=>$icon)
             @if (!$loop->first)<button type="button" class="swap" aria-label="Tukar stasiun">⇄</button>@endif
             <label><span>Stasiun {{ $field }}</span>

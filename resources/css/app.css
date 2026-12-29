@@ -3,6 +3,7 @@
 @import './auth.css';
 @import './customer.css';
 @import './staff.css';
+@import './carousel.css';
 @import './responsive.css';
 @source '../views';
 @source '../js';
@@ -62,11 +63,9 @@ dialog.modal {
     right: auto;
     bottom: auto;
 }
-#journey-search {
-    scroll-margin-top: 120px;
-}
-.promo-cta {
-    width: fit-content;
+#journey-search,
+#daftar-transaksi {
+    scroll-margin-top: calc(var(--nav-height) + 16px);
 }
 .auth-form .input-action input {
     padding-right: 105px;
@@ -153,20 +152,7 @@ dialog.modal {
     cursor: pointer;
     font-size: 15px;
 }
-.sidebar {
-    overflow: auto;
-}
-.sidebar-profile > div {
-    min-width: 0;
-    overflow-wrap: anywhere;
-}
 @media (max-width: 900px) {
-    .topnav {
-        justify-content: space-between;
-    }
-    .nav-account {
-        margin-left: auto;
-    }
     .ticket-stub {
         flex-wrap: wrap;
     }

@@ -1,10 +1,10 @@
 @media (max-width: 900px) {
     .topnav {
-        padding: 0 20px;
+        grid-template-columns: auto 1fr;
     }
-    .nav-account > div,
-    .nav-account > .avatar {
-        display: none;
+    .nav-account {
+        grid-column: 2;
+        gap: 6px;
     }
     .mobile-menu {
         display: inline-flex;
@@ -12,7 +12,7 @@
     .nav-links {
         display: none;
         position: absolute;
-        top: 74px;
+        top: var(--nav-height);
         left: 12px;
         right: 12px;
         height: auto;
@@ -34,7 +34,7 @@
     }
     .search-card {
         grid-template-columns: 1fr 1fr;
-        margin: -20px 15px 30px;
+        margin: -28px 0 30px;
     }
     .swap {
         display: none;
@@ -78,27 +78,17 @@
         flex-direction: column;
         align-items: flex-start;
     }
-    .staff-mobile-head {
-        height: 64px;
-        background: white;
-        border-bottom: 1px solid var(--line);
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        padding: 0 18px;
-        position: sticky;
-        top: 0;
-        z-index: 35;
-    }
     .sidebar {
+        position: fixed;
+        left: 0;
+        bottom: 0;
+        visibility: hidden;
         transform: translateX(-100%);
-        transition: 0.25s;
+        transition: transform 0.25s, visibility 0.25s;
     }
     .sidebar.open {
+        visibility: visible;
         transform: none;
-    }
-    .staff-main {
-        margin-left: 0;
     }
     .stats {
         grid-template-columns: 1fr 1fr;
@@ -123,18 +113,38 @@
         width: min(100% - 24px, 1180px);
         padding-top: 25px;
     }
-    .welcome {
-        padding: 25px;
-        min-height: 155px;
+    :root {
+        --nav-height: 64px;
+        --nav-gutter: 14px;
     }
-    .welcome h1 {
-        font-size: 26px;
-    }
-    .welcome-train {
+    .nav-account > div {
         display: none;
     }
+    .nav-account {
+        gap: 2px;
+    }
+    .nav-account .avatar {
+        width: 32px;
+        height: 32px;
+    }
+    .topnav .brand {
+        gap: 7px;
+        font-size: clamp(15px, 4.6vw, 19px);
+    }
+    .topnav .brand-mark {
+        width: 32px;
+        height: 32px;
+        border-radius: 9px;
+    }
+    .schedule-page {
+        padding-top: 0;
+    }
+    .search-card h1 {
+        font-size: 17px;
+        margin-bottom: 2px;
+    }
     .search-card {
-        margin: -15px 9px 25px;
+        margin: -20px 0 25px;
         grid-template-columns: 1fr;
         padding: 14px;
     }
@@ -269,92 +279,8 @@
     .auth-page .toast {
         position: fixed;
     }
-}
-@media (max-width: 900px) {
-    .promo-carousel {
-        height: 320px;
-        padding: 34px 30px;
-    }
-    .promo-copy {
-        width: 58%;
-    }
-    .promo-art {
-        width: 48%;
-    }
-    .promo-ticket {
-        right: 5%;
-        top: 16%;
-        transform: scale(0.88) rotate(7deg);
-    }
-    .promo-train {
-        right: 10%;
-        transform: scale(0.88) rotate(-5deg);
-    }
-}
-@media (max-width: 620px) {
     .role-toggle button {
         gap: 3px;
         font-size: 10px;
-    }
-    .promo-carousel {
-        height: 370px;
-        margin-bottom: 22px;
-        padding: 26px 22px;
-    }
-    .promo-copy {
-        width: 100%;
-        max-width: none;
-    }
-    .promo-copy h2 {
-        max-width: 400px;
-        font-size: 34px;
-    }
-    .promo-copy > p:not(.promo-eyebrow) {
-        max-width: 340px;
-        font-size: 13px;
-    }
-    .promo-code {
-        margin-top: 13px;
-    }
-    .promo-cta {
-        margin-top: 13px;
-    }
-    .promo-art {
-        width: 100%;
-        opacity: 0.48;
-    }
-    .promo-sun {
-        width: 130px;
-        height: 130px;
-        right: 12%;
-        top: 43%;
-    }
-    .promo-hill {
-        bottom: 37px;
-    }
-    .promo-hill-front {
-        bottom: 18px;
-    }
-    .promo-track {
-        bottom: 13px;
-    }
-    .promo-track-back {
-        bottom: 5px;
-    }
-    .promo-train {
-        right: 12%;
-        bottom: 20px;
-        transform: scale(0.72) rotate(-5deg);
-        transform-origin: bottom right;
-    }
-    .promo-ticket {
-        right: 4%;
-        top: 46%;
-        transform: scale(0.75) rotate(7deg);
-        transform-origin: top right;
-    }
-    .promo-controls {
-        right: 17px;
-        bottom: 14px;
     }
 }
